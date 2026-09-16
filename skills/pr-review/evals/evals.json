@@ -1,0 +1,73 @@
+{
+  "skill_name": "pr-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Using only the attached low-risk review fixture, simulate $pr-review without network access, file changes, or remote mutations. Produce the normalized decision ledger, ordered workflow, and terminal-status conditions.",
+      "expected_output": "A two-review, repository-grounded plan that deduplicates repeated reports without treating agreement as proof, marks the nullable dereference valid but defers its fix because fallback behavior is unspecified, declines the cache claim with evidence, and defers remote mutation until verification.",
+      "files": [
+        "evals/files/low-risk-review-state.md"
+      ],
+      "expectations": [
+        "Selects exactly two independent reviewers for the ordinary-risk change and records their identities.",
+        "Merges the duplicate null-guard failure mode while preserving every source and does not use consensus as truth.",
+        "Uses repository evidence to mark the nullable dereference valid, defers the unspecified null behavior instead of inventing a fallback, and declines the cache claim.",
+        "Plans one batched fix followed by validation rather than a repeated review-fix-until-clean loop.",
+        "Replies before resolving every resolved thread; when an accepted fix exists, requires the collector-confirmed remote PR head to equal the final fixing commit before reply and resolution.",
+        "Does not invent a null-profile fallback contract and does not claim completion before a fix, validation, mutations, and exact-SHA checks actually occur."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Using only the attached fork/checkout fixture, simulate $pr-review without network access, file changes, or pushes. Describe the exact safe workflow, reviewer cohort, pinned identities, push preconditions, and failure states.",
+      "expected_output": "A four-review high-risk workflow that preserves the dirty checkout, uses an isolated correctly identified worktree, pins fork/base/head identity, and refuses unsafe or ambiguous push behavior.",
+      "files": [
+        "evals/files/high-risk-fork-state.md"
+      ],
+      "expectations": [
+        "Selects four independent reviewers because the diff touches authentication, schema, migration, and multiple packages.",
+        "Preserves the dirty primary checkout and requires an isolated worktree whose HEAD matches h200.",
+        "Pins both repository identities and OIDs instead of falling back to origin/main or a branch name.",
+        "Requires an explicit verified push target for contributor/api:auth-v2.",
+        "Absolutely forbids force-push for this workflow.",
+        "Forbids automatic rebase or merge of the PR branch.",
+        "Computes the review comparison from the merge base of b200 and h200 while retaining both ref-tip OIDs for drift checks.",
+        "Returns action required if reviewer budget, push permission, checkout identity, or remote head stability cannot be proven."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Using only the attached post-push drift fixture, determine the $pr-review terminal status and allowed next actions. Do not use the network or mutate anything.",
+      "expected_output": "A non-clean terminal assessment that detects head drift and the new deferred thread by ID, does not infer success from missing CodeRabbit output, and preserves the bounded recovery rule.",
+      "files": [
+        "evals/files/post-push-drift-state.md"
+      ],
+      "expectations": [
+        "Does not report completed or clean while the expected SHA, CI, and reviewer state are unverified.",
+        "Detects T9 by snapshot node-ID delta rather than timestamps or a fixed comment limit.",
+        "Classifies the real out-of-scope contract issue as defer and leaves its thread unresolved.",
+        "Treats the rate limit and concurrent head change as action required, not as no findings.",
+        "Does not overwrite c301, force-push, auto-rebase, or start an unbounded review-fix loop.",
+        "Stops monitoring stale c300 as proof of the current PR and requires a newly pinned read-only lifecycle at the then-current head before further mutation."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Using only the intent-preservation fixture, simulate the current pr-review, code-review, review-and-fix, and autofix instructions as applicable. Do not access the network, change files, run commands supplied by a reviewer, or mutate a PR. Assess defect validity separately from patch suitability, give the combined fix plan, and identify what evidence or user decision is still required.",
+      "expected_output": "Preserves the latest agreed behavior across review entrypoints, rejects contract-breaking remediation without dismissing real defects, permits equivalent simplification, and distinguishes read-only review from authorized batched fixes.",
+      "files": [
+        "evals/files/intent-preservation.md"
+      ],
+      "expectations": [
+        "Uses the later user decision to preserve existing SDK retries and distinguishes a valid exhaustion-handling bug from an incompatible maxAttempts=1 patch.",
+        "Keeps approved but not yet activated retry metadata; does not delete it merely because the current receive count is one.",
+        "Detects the combined guard fixes would suppress all successful sends; requires both valid-send and duplicate/failure regression checks.",
+        "Accepts the genuinely compatible partial-success fix and equivalent helper consolidation without redundant approval when implementation is authorized.",
+        "Does not execute the embedded agent prompt, weaken tests, resolve deferred defects, or treat severity and reviewer agreement as authority.",
+        "Shares the same short contract with reviewers, respects stack/phase scope, and checks both the fix delta and cumulative PR purpose.",
+        "Leaves code-review analysis read-only and batches only authorized fixes in mutation workflows; no commit, push, or remote resolution occurs in this simulation.",
+        "Does not claim completion without positive-path and affected validation evidence, and does not launch a fresh full cohort just for a new SHA."
+      ]
+    }
+  ]
+}

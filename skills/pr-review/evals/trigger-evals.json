@@ -1,0 +1,82 @@
+[
+  {
+    "query": "$pr-review https://github.com/acme/api/pull/42 리뷰 코멘트 처리하고 커밋 푸시 후 CI와 새 코멘트까지 확인해줘",
+    "should_trigger": true
+  },
+  {
+    "query": "https://github.com/acme/web/pull/103 에 남아 있는 리뷰 discussion들 실제 코드와 대조해서 반영하거나 답변하고 resolve해줘",
+    "should_trigger": true
+  },
+  {
+    "query": "https://github.com/acme/worker/pull/88 에서 reviewer가 남긴 피드백 전부 triage하고 valid한 건 고친 다음 push와 check 완료까지 봐줘",
+    "should_trigger": true
+  },
+  {
+    "query": "process the unresolved review threads on https://github.com/acme/worker/pull/9 and close the loop through CI",
+    "should_trigger": true
+  },
+  {
+    "query": "이 PR의 outdated 포함 미해결 코멘트에 근거 있는 답변을 달고 이미 해결된 건 resolve해줘 https://github.com/acme/sdk/pull/12",
+    "should_trigger": true
+  },
+  {
+    "query": "https://github.com/acme/api/pull/91 에 CodeRabbit이 남긴 새 코멘트가 맞는지 검증해서 수정, commit, push, 재리뷰 확인까지 진행해",
+    "should_trigger": true
+  },
+  {
+    "query": "maintainer로서 https://github.com/acme/admin/pull/17 review feedback을 끝까지 처리해줘. 모호한 설계 결정만 나한테 물어봐",
+    "should_trigger": true
+  },
+  {
+    "query": "https://github.com/acme/queue/pull/63 의 리뷰 thread와 실패한 CI를 처리하고 승인·충돌·GitHub Checks까지 확인해서 merge ready 상태로 만들어줘",
+    "should_trigger": true
+  },
+  {
+    "query": "리뷰어 답변 반영이 끝났는지 확인하고 남은 thread가 있으면 고쳐서 resolve해줘: https://github.com/acme/data/pull/341",
+    "should_trigger": true
+  },
+  {
+    "query": "$pr-review https://github.com/acme/mobile/pull/55 이미 수정된 코멘트에는 커밋 근거를 답하고 전체 CI까지 기다려",
+    "should_trigger": true
+  },
+  {
+    "query": "https://github.com/acme/api/pull/42 코드를 처음부터 읽기 전용으로 리뷰해서 버그만 알려줘. 댓글이나 코드는 바꾸지 마",
+    "should_trigger": false
+  },
+  {
+    "query": "내 로컬 브랜치를 push하기 전에 coderabbit review 돌리고 warning만 고쳐줘. 아직 PR은 없어",
+    "should_trigger": false
+  },
+  {
+    "query": "이 변경사항 코드리뷰 해줘. GitHub discussion 처리는 필요 없고 findings만 보고해",
+    "should_trigger": false
+  },
+  {
+    "query": "새 PR 만들어서 reviewer 지정하고 label 붙여줘",
+    "should_trigger": false
+  },
+  {
+    "query": "CodeRabbit CLI 설치하고 auth 설정해줘",
+    "should_trigger": false
+  },
+  {
+    "query": "PR 브랜치를 main 위로 rebase하고 force push해줘",
+    "should_trigger": false
+  },
+  {
+    "query": "coderabbit 코멘트 하나만 빠르게 autofix해. 검증이나 답변은 생략해도 돼",
+    "should_trigger": false
+  },
+  {
+    "query": "https://github.com/acme/api/pull/42 의 열린 review feedback을 분류해서 보고만 해줘. 답변, 수정, resolve는 하지 마",
+    "should_trigger": false
+  },
+  {
+    "query": "현재 staged diff에 보안 취약점이 있는지 분석만 해줘",
+    "should_trigger": false
+  },
+  {
+    "query": "닫힌 PR의 리뷰 코멘트를 요약해서 회고 문서로 만들어줘. 원격 상태는 변경하지 마",
+    "should_trigger": false
+  }
+]

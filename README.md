@@ -19,6 +19,7 @@ Agent Skills are folders of instructions, scripts, and resources that AI coding 
 | [`session-handoff`](./skills/session-handoff) | List and resume previous coding agent sessions | `/session-handoff` |
 | [`ralph`](./skills/ralph) | Continuous self-referential AI loop for iterative development | `/ralph` |
 | [`standup`](./skills/standup) | Draft daily standups from Slack, GitHub, Linear, and Google Calendar activity | `$standup` |
+| [`natural-writing`](./skills/natural-writing) | Draft and edit long-form Korean, English, and mixed-language prose while preserving meaning and voice | `$natural-writing` |
 
 ## Installation
 
@@ -40,6 +41,7 @@ npx skills add pitzcarraldo/skills -s hwp
 npx skills add pitzcarraldo/skills -s session-handoff
 npx skills add pitzcarraldo/skills -s ralph
 npx skills add pitzcarraldo/skills -s standup
+npx skills add pitzcarraldo/skills -s natural-writing
 ```
 
 ### Supported Agents
@@ -154,6 +156,13 @@ Drafts daily standups from the current user's connected work activity.
 - Uses KST date boundaries and defaults to the previous working day
 - Merges lightweight updates into larger project-level work items
 - Produces a Sup/Slack-ready standup with source coverage notes
+
+### natural-writing
+
+Drafts, edits, and reviews long-form Korean, English, and mixed-language prose.
+
+- Preserves the author's meaning, voice, terminology, and document format
+- Includes language-specific guidance and examples for drafting and editing
 
 ## Creating Your Own Skills
 

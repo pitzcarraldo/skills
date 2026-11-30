@@ -1,0 +1,7 @@
+interface:
+  display_name: "자연스러운 한영 글쓰기"
+  short_description: "의미와 문체를 살리는 자연스러운 한국어·영어 작성과 윤문"
+  default_prompt: "$natural-writing 스킬로 아래 글을 자연스럽고 간결하게 다듬어줘. 의미와 말투는 유지해줘."
+
+policy:
+  allow_implicit_invocation: true

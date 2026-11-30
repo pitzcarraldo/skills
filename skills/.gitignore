@@ -31,6 +31,8 @@
 !ralph/**
 !standup/
 !standup/**
+!natural-writing/
+!natural-writing/**
 
 # Ignore system/cache files
 **/.DS_Store
